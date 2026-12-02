@@ -1,386 +1,206 @@
-```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Manish Pradhan, Full Stack Developer">
+    <title>Manish Pradhan | Portfolio</title>
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <title>Manish Pradhan | Portfolio</title>
+    <!-- CSS (order matters: variables/components -> layout -> animations) -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
 </head>
 
-<body>
+<body class="page">
 
-    <!-- ================================
-         HEADER
-    ================================= -->
-
+    <!-- ================= HEADER ================= -->
     <header class="header">
-
-        <div class="header-container">
+        <div class="header__inner">
 
             <div class="profile">
-
-                <img
-                    src="images/profile.jfif"
-                    alt="Profile picture of Manish Pradhan"
-                    class="profile-image"
-                    id="profileImage"
-                >
-
-                <div class="profile-info">
-                    <h1>Manish Pradhan</h1>
-                    <p>Full Stack Developer</p>
+                <img src="images/profile.jfif"
+                     alt="Profile picture of Manish Pradhan"
+                     class="profile__image"
+                     id="profileImage">
+                <div class="profile__info">
+                    <h1 class="profile__name">Manish Pradhan</h1>
+                    <p class="profile__role">Full Stack Developer</p>
                 </div>
-
             </div>
-
-
-            <!-- Navigation -->
 
             <nav class="navbar" aria-label="Main Navigation">
-
-                <a href="#about" class="nav-link active">About</a>
-
-                <a href="#skills" class="nav-link">Skills</a>
-
-                <a href="#contact" class="nav-link">Contact</a>
-
+                <a href="#about" class="navbar__link navbar__link--active">About</a>
+                <a href="#skills" class="navbar__link">Skills</a>
+                <a href="#gallery" class="navbar__link">Gallery</a>
+                <a href="#contact" class="navbar__link">Contact</a>
             </nav>
 
-
-            <!-- Dark Mode Button -->
-
-            <button
-                type="button"
-                id="themeToggle"
-                class="theme-toggle"
-                aria-label="Toggle dark mode"
-            >
-                🌙
-            </button>
+            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
 
         </div>
-
     </header>
 
+    <!-- ================= MAIN ================= -->
+    <main class="main">
 
-    <!-- ================================
-         MAIN CONTENT
-    ================================= -->
+        <!-- ABOUT -->
+        <section id="about" class="section section--about">
+            <div class="container container--narrow">
+                <p class="section__label">About me</p>
+                <h2 class="section__title">About Me</h2>
 
-    <main>
-
-        <!-- ================================
-             ABOUT SECTION
-        ================================= -->
-
-        <section id="about" class="section about-section">
-
-            <div class="container">
-
-                <p class="section-label">ABOUT ME</p>
-
-                <h2>About Me</h2>
-
-                <p>
-                    Hi, I'm <strong>Manish Pradhan</strong>, a B.Sc.
-                    Information Technology graduate from the University of
-                    Mumbai. I am passionate about web development and enjoy
-                    building websites and applications that are practical,
-                    responsive, and user-friendly.
+                <p class="section__text">
+                    Hi, I'm <strong>Manish Pradhan</strong>, a B.Sc. Information Technology graduate
+                    from the University of Mumbai. I am passionate about web development and enjoy
+                    building websites and applications that are practical, responsive, and user-friendly.
+                </p>
+                <p class="section__text">
+                    I enjoy learning new technologies and building practical projects that help me
+                    improve my technical and problem-solving skills.
+                </p>
+                <p class="section__text">
+                    I am currently looking for opportunities where I can apply my technical skills,
+                    gain industry experience, learn from experienced developers, and grow as a
+                    Full Stack Developer.
                 </p>
 
-                <p>
-                    I enjoy learning new technologies and building practical
-                    projects that help me improve my technical and
-                    problem-solving skills.
-                </p>
-
-                <p>
-                    I am currently looking for opportunities where I can apply
-                    my technical skills, gain industry experience, learn from
-                    experienced developers, and grow as a Full Stack Developer.
-                </p>
-
-
-                <!-- Dynamic Status -->
-
-                <div class="availability-box">
-
-                    <span class="status-dot"></span>
-
-                    <span id="availabilityStatus">
-                        Available for opportunities
-                    </span>
-
+                <div class="availability">
+                    <span class="availability__dot"></span>
+                    <span class="availability__text" id="availabilityStatus">Available for opportunities</span>
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- ================================
-             SKILLS SECTION
-        ================================= -->
-
-        <section id="skills" class="section skills-section">
-
+        <!-- SKILLS -->
+        <section id="skills" class="section section--skills">
             <div class="container">
+                <p class="section__label">What I know</p>
+                <h2 class="section__title">My Skills</h2>
 
-                <p class="section-label">WHAT I KNOW</p>
-
-                <h2>My Skills</h2>
-
-                <div class="skills-list">
-
-                    <div class="skill-card">
-
-                        <h3>HTML</h3>
-
-                        <p>Web Structure</p>
-
-                    </div>
-
-
-                    <div class="skill-card">
-
-                        <h3>CSS</h3>
-
-                        <p>Styling & Layout</p>
-
-                    </div>
-
-
-                    <div class="skill-card">
-
-                        <h3>JavaScript</h3>
-
-                        <p>Web Interactivity</p>
-
-                    </div>
-
-
-                    <div class="skill-card">
-
-                        <h3>React</h3>
-
-                        <p>Frontend Development</p>
-
-                    </div>
-
-
-                    <div class="skill-card">
-
-                        <h3>Node.js</h3>
-
-                        <p>Backend Development</p>
-
-                    </div>
-
+                <div class="skills__grid">
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card__title">HTML</h3>
+                        <p class="skill-card__text">Web Structure</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card__title">CSS</h3>
+                        <p class="skill-card__text">Styling &amp; Layout</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card__title">JavaScript</h3>
+                        <p class="skill-card__text">Web Interactivity</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card__title">React</h3>
+                        <p class="skill-card__text">Frontend Development</p>
+                    </article>
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card__title">Node.js</h3>
+                        <p class="skill-card__text">Backend Development</p>
+                    </article>
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- ================================
-             CONTACT SECTION
-        ================================= -->
-
-        <section id="contact" class="section contact-section">
-
+        <!-- GALLERY (CSS Grid image gallery) -->
+        <section id="gallery" class="section section--gallery">
             <div class="container">
+                <p class="section__label">Project screenshots</p>
+                <h2 class="section__title">Gallery</h2>
 
-                <p class="section-label">GET IN TOUCH</p>
+                <div class="gallery">
+                    <figure class="gallery__item gallery__item--wide reveal">
+                        <img class="gallery__img" src="screenshots/about.png" alt="About section of the portfolio" loading="lazy">
+                        <figcaption class="gallery__caption">About section</figcaption>
+                    </figure>
+                    <figure class="gallery__item reveal">
+                        <img class="gallery__img" src="screenshots/skills.png" alt="Skills section of the portfolio" loading="lazy">
+                        <figcaption class="gallery__caption">Skills grid</figcaption>
+                    </figure>
+                    <figure class="gallery__item reveal">
+                        <img class="gallery__img" src="screenshots/contact.png" alt="Contact form of the portfolio" loading="lazy">
+                        <figcaption class="gallery__caption">Contact form</figcaption>
+                    </figure>
+                    <figure class="gallery__item gallery__item--tall reveal">
+                        <img class="gallery__img" src="screenshots/dark-mode.png" alt="Portfolio in dark mode" loading="lazy">
+                        <figcaption class="gallery__caption">Dark mode</figcaption>
+                    </figure>
+                    <figure class="gallery__item reveal">
+                        <img class="gallery__img" src="screenshots/light-mode.png" alt="Portfolio in light mode" loading="lazy">
+                        <figcaption class="gallery__caption">Light mode</figcaption>
+                    </figure>
+                    <figure class="gallery__item gallery__item--wide reveal">
+                        <img class="gallery__img" src="screenshots/validation-errors.png" alt="Form validation errors" loading="lazy">
+                        <figcaption class="gallery__caption">Form validation</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
 
-                <h2>Contact Me</h2>
-
-                <p class="contact-intro">
-                    Have a question or want to work together? Feel free to
-                    send me a message.
+        <!-- CONTACT -->
+        <section id="contact" class="section section--contact">
+            <div class="container container--form">
+                <p class="section__label">Get in touch</p>
+                <h2 class="section__title">Contact Me</h2>
+                <p class="section__text section__text--muted">
+                    Have a question or want to work together? Feel free to send me a message.
                 </p>
 
+                <form class="form" id="contactForm" novalidate>
 
-                <!-- Contact Form -->
-
-                <form
-                    class="contact-form"
-                    id="contactForm"
-                    novalidate
-                >
-
-                    <!-- Name -->
-
-                    <div class="form-group">
-
-                        <label for="name">Name</label>
-
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Enter your name"
-                        >
-
-                        <small
-                            class="error-message"
-                            id="nameError"
-                        ></small>
-
+                    <div class="form__group">
+                        <label class="form__label" for="name">Name</label>
+                        <input class="form__input" type="text" id="name" name="name" placeholder="Enter your name">
+                        <small class="form__error" id="nameError"></small>
                     </div>
 
-
-                    <!-- Email -->
-
-                    <div class="form-group">
-
-                        <label for="email">Email</label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                        >
-
-                        <small
-                            class="error-message"
-                            id="emailError"
-                        ></small>
-
+                    <div class="form__group">
+                        <label class="form__label" for="email">Email</label>
+                        <input class="form__input" type="email" id="email" name="email" placeholder="Enter your email">
+                        <small class="form__error" id="emailError"></small>
                     </div>
 
-
-                    <!-- Message -->
-
-                    <div class="form-group">
-
-                        <label for="message">Message</label>
-
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="6"
-                            placeholder="Write your message"
-                        ></textarea>
-
-                        <small
-                            class="error-message"
-                            id="messageError"
-                        ></small>
-
+                    <div class="form__group">
+                        <label class="form__label" for="message">Message</label>
+                        <textarea class="form__input form__input--textarea" id="message" name="message" rows="6"
+                                  placeholder="Write your message"></textarea>
+                        <small class="form__error" id="messageError"></small>
                     </div>
 
+                    <button type="submit" class="btn btn--primary">Send Message</button>
 
-                    <!-- Submit -->
-
-                    <button
-                        type="submit"
-                        class="submit-button"
-                    >
-                        Send Message
-                    </button>
-
-
-                    <!-- Form Success Message -->
-
-                    <p
-                        id="successMessage"
-                        class="success-message"
-                    ></p>
-
+                    <p id="successMessage" class="form__success" role="status"></p>
                 </form>
-
             </div>
-
         </section>
 
     </main>
 
-
-    <!-- ================================
-         FOOTER
-    ================================= -->
-
+    <!-- ================= FOOTER ================= -->
     <footer class="footer">
-
-        <div class="container">
-
-            <p>
-                &copy; 2026 Manish Pradhan. All rights reserved.
-            </p>
-
-
-            <div class="social-links">
-
-                <a
-                    href="https://github.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-
-                <a
-                    href="https://www.linkedin.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    LinkedIn
-                </a>
-
+        <div class="container footer__inner">
+            <p class="footer__text">&copy; 2026 Manish Pradhan. All rights reserved.</p>
+            <div class="footer__links">
+                <a class="footer__link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="footer__link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
-
         </div>
-
     </footer>
 
-
-    <!-- Profile Image Modal -->
-
-    <div
-        class="image-modal"
-        id="imageModal"
-    >
-
-        <button
-            type="button"
-            class="modal-close"
-            id="modalClose"
-            aria-label="Close image"
-        >
-            &times;
-        </button>
-
-        <img
-            src="images/profile.jfif"
-            alt="Enlarged profile picture of Manish Pradhan"
-            id="modalImage"
-        >
-
+    <!-- ================= IMAGE MODAL ================= -->
+    <div class="modal" id="imageModal">
+        <button type="button" class="modal__close" id="modalClose" aria-label="Close image">&times;</button>
+        <img class="modal__img" src="images/profile.jfif" alt="Enlarged profile picture of Manish Pradhan" id="modalImage">
     </div>
 
-
-    <!-- JavaScript -->
-
-    <script src="script.js"></script>
-
+    <script src="js/theme-switcher.js"></script>
 </body>
 
 </html>
-```

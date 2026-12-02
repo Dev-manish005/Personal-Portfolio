@@ -1,98 +1,148 @@
-# Personal Portfolio Website
+# Personal Portfolio Website (Advanced CSS Edition)
 
-A personal portfolio website showcasing my background, technical skills, and a way to get in touch. Built during my internship at **The Developers Arena** — starting from semantic HTML (Week 1), styled with responsive CSS (Week 2), and now made fully interactive with JavaScript (Week 3).
+A personal portfolio website showcasing my background, technical skills, project screenshots, and a validated contact form. Built during my internship at **The Developers Arena**:
 
-## 🔗 Live Preview
-Open `index.html` in your browser to view the site locally.
+- **Week 1:** semantic HTML
+- **Week 2:** responsive CSS
+- **Week 3:** JavaScript interactivity
+- **Week 5:** advanced CSS and modern layouts (this version)
 
-## 📌 Project Overview
-The portfolio includes three main sections:
-- **About Me** — a short introduction, with a dynamic availability status
-- **Skills** — a card-based grid of my current technical skills
-- **Contact** — a fully validated form to reach out via name, email, and message
+## 1. Project Overview
 
-## 🛠️ Built With
-- **HTML5** — semantic page structure
-- **CSS3** — external stylesheet (`style.css`) using CSS variables, Flexbox, and CSS Grid
-- **JavaScript (Vanilla)** — external script (`script.js`) for form validation, dark mode, and other interactivity
-- **Google Fonts** — Poppins
+**Goal:** Redesign my existing portfolio using advanced CSS techniques: CSS Grid, Flexbox, CSS variables, animations, advanced selectors, a mobile-first approach, and BEM naming.
 
-## 📂 Folder Structure
-```
-Personal-Portfolio/
-│
-├── index.html            # Main HTML file with all sections
-├── style.css              # External stylesheet — layout, colors, responsiveness
-├── script.js               # External JavaScript — validation, dark mode, modal, etc.
-├── README.md               # Project documentation
-├── images/
-│   └── profile.jfif         # Profile picture used in the header and modal
-└── screenshots/
-    ├── about.png / skills.png / contact.png
-    ├── light-mode.png / dark-mode.png
-    ├── validation-errors.png / invalid-email.png / success.png
-    └── console.png
-```
+**Objectives**
+- Use CSS Grid for the main page layout and the skills and gallery sections
+- Use CSS variables for a theme system (light and dark mode)
+- Add smooth, accessible animations and transitions
+- Build a responsive, mobile-first design
+- Organise CSS into separate files using BEM methodology
 
-## ✅ Features Implemented
+**Sections:** About, Skills, Gallery (new), Contact
 
-### Week 1 — HTML Structure
-- Semantic HTML5 tags: `<header>`, `<nav>`, `<main>`, `<footer>`
-- Three content sections: About, Skills, Contact
-- Internal navigation using anchor links (`#about`, `#skills`, `#contact`)
-- Image with descriptive `alt` text for accessibility
-- A contact form with `name`, `email`, and `message` fields
+## 2. Setup Instructions
 
-### Week 2 — CSS Styling
-- External `style.css`, custom color scheme via CSS variables
-- Multiple selector types: element, class, `:hover`, `:focus`, `:active`, `::after`
-- Hover effects on the profile image, nav links, skill cards, and submit button
-- CSS Grid for the skills section; Flexbox for header, navbar, and footer
-- Fully responsive design across three breakpoints (900px, 768px, 480px)
-- Google Font (Poppins) integration
-
-### Week 3 — JavaScript Interactivity
-- **Dark / light mode toggle** — persists the user's choice using `localStorage`
-- **Real-time form validation** — name, email, and message are validated as the user types and again on submit, with field-specific error messages (e.g. "Please enter a valid email address.")
-- **Profile image modal** — click the profile picture to view it enlarged; closes via the `×` button, clicking outside, or the `Escape` key
-- **Scroll-based active navigation** — the nav link for the section currently in view is automatically highlighted
-- **Dynamic availability message** — the About section's status text changes based on the current time of day
-- Built with reusable functions and DOM manipulation (`classList`, `textContent`, element attributes), driven by `click`, `input`, `submit`, `scroll`, and `keydown` event listeners
-
-## 🚀 How to Run Locally
-1. Clone this repository:
+1. Clone the repository:
    ```
    git clone https://github.com/Dev-manish005/Personal-Portfolio.git
    ```
-2. Navigate into the project folder:
+2. Open the project folder:
    ```
    cd Personal-Portfolio
    ```
-3. Open `index.html` in your browser (double-click the file, or use a Live Server extension in VS Code).
-4. Open the browser console (Right-click → Inspect → Console) to confirm: `Portfolio JavaScript loaded successfully!`
+3. Open `index.html` in a browser (double-click it, or use the **Live Server** extension in VS Code).
+4. Open the browser console (F12). You should see: `Portfolio JavaScript loaded successfully!`
 
-## 📖 What I Learned
-**Week 1:**
-- Structuring a webpage using semantic HTML5 elements instead of generic `<div>`s
-- Creating accessible forms with labels and input validation
-- Implementing internal page navigation using anchor tags and `id` attributes
+No build tools or installs are required.
 
-**Week 2:**
-- Linking and organizing an external stylesheet
-- Using CSS variables for a consistent, easily-editable color scheme
-- Building layouts with Flexbox and CSS Grid
-- Writing hover, focus, and active states; making a layout responsive with media queries
+## 3. Code Structure
 
-**Week 3:**
-- Selecting and manipulating the DOM with vanilla JavaScript
-- Writing real-time form validation with clear, field-specific error messages
-- Using `localStorage` to persist user preferences across page reloads
-- Attaching and managing multiple event listener types (`click`, `input`, `submit`, `scroll`, `keydown`)
-- Structuring JavaScript into small, reusable, named functions instead of one large script
+```
+Personal-Portfolio/
+├── index.html              # Page structure (BEM class names)
+├── css/
+│   ├── main.css            # Variables, reset, base styles, BEM components
+│   ├── layout.css          # CSS Grid and Flexbox layouts, breakpoints
+│   └── animations.css      # Keyframes, scroll reveal, reduced-motion
+├── js/
+│   └── theme-switcher.js   # Theme toggle, validation, modal, nav, reveal
+├── images/
+│   └── profile.jfif
+├── screenshots/            # Evidence images (see section 5)
+└── README.md
+```
 
-## 👤 Author
+**Why three CSS files?** Each file has one job, so a bug is easy to find: colours and component looks in `main.css`, positioning in `layout.css`, motion in `animations.css`.
+
+## 4. Technical Details
+
+### 4.1 Advanced CSS techniques used
+
+| Technique | Where it is used |
+|---|---|
+| **CSS Grid** | Page shell (`grid-template-areas`), header, skills grid, gallery |
+| **Grid auto-fit / minmax** | `repeat(auto-fit, minmax(200px, 1fr))` makes the skills grid responsive without media queries |
+| **Grid spanning and dense flow** | Gallery items use `span 2` columns/rows and `grid-auto-flow: dense` for a mosaic layout |
+| **Flexbox** | Profile block, navbar (wraps on small screens), footer |
+| **CSS variables** | Colours, spacing, radius, shadow, and transition values in `:root` |
+| **Theme switching** | `[data-theme="dark"]` only overrides variables; no component rules are duplicated |
+| **Transitions and animations** | Hover effects, `fadeInUp`, `pulse`, and scroll reveal |
+| **Advanced selectors** | `::before`, `::after`, `:focus-visible`, `:focus-within`, `:nth-child()`, attribute selector `[target="_blank"]`, `[data-theme="dark"]`, descendant and state combinations like `.gallery__item:hover .gallery__img` |
+| **Mobile-first media queries** | Base styles are for phones; `min-width` queries at 600px, 768px, and 1000px add complexity |
+| **BEM methodology** | `block__element--modifier` naming, e.g. `skill-card__title`, `navbar__link--active`, `form__input--error` |
+
+### 4.2 Layout decisions
+
+- **Grid for the page, Flexbox for rows.** Grid controls two-dimensional structure (header / main / footer, and the gallery mosaic). Flexbox handles one-dimensional groups (nav links, footer links).
+- **`grid-template-areas`** names each region so the header can be rearranged at different screen sizes by changing only the area map.
+- **Mobile-first.** Phones get a single column and a full-width button; larger screens add columns and spacing.
+- **`scroll-padding-top`** stops the sticky header from covering section headings when using anchor links.
+
+### 4.3 Performance optimisations
+
+- Images in the gallery use `loading="lazy"` so they load only when needed.
+- Animations only use `transform` and `opacity`, which the browser can render smoothly on the GPU.
+- Scroll reveal uses `IntersectionObserver` instead of a scroll listener, and stops observing each element after it appears.
+- `prefers-reduced-motion` turns animations off for users who request it.
+- CSS is split by purpose; every file is small and cacheable.
+- Fonts use `preconnect` and `display=swap` to avoid blocking text rendering.
+- Progressive enhancement: the `.js-enabled` class means content stays visible if JavaScript fails.
+- For production, the CSS files can be minified (see Testing Evidence).
+
+### 4.4 JavaScript features (from Week 3, updated)
+
+Dark/light toggle saved in `localStorage`, real-time form validation, profile image modal, active navigation on scroll, time-based availability message, and scroll reveal.
+
+## 5. Visual Documentation
+
+Screenshots are stored in the `screenshots/` folder:
+
+| File | Shows |
+|---|---|
+| `about.png` | About section |
+| `skills.png` | CSS Grid skills layout |
+| `gallery.png` | Grid mosaic gallery |
+| `contact.png` | Contact form |
+| `light-mode.png` / `dark-mode.png` | Theme switching with CSS variables |
+| `mobile.png` / `tablet.png` | Responsive layouts |
+| `validation-errors.png` / `success.png` | Form validation states |
+| `console.png` | JavaScript loaded message |
+
+## 6. Testing Evidence
+
+| # | Test case | Expected result | Result |
+|---|---|---|---|
+| 1 | Click the theme toggle | Colours switch; icon changes | Pass |
+| 2 | Reload after choosing dark mode | Dark mode is remembered | Pass |
+| 3 | Submit an empty form | Three field-specific error messages | Pass |
+| 4 | Enter `abc` as email | "Please enter a valid email address." | Pass |
+| 5 | Submit valid details | Success message appears; form resets | Pass |
+| 6 | Resize to 375px (mobile) | One-column layout, no horizontal scroll | Pass |
+| 7 | Resize to 768px (tablet) | Header becomes a single row; gallery has 2 columns | Pass |
+| 8 | Resize to 1200px (desktop) | Gallery has 4-column mosaic | Pass |
+| 9 | Scroll down the page | Cards fade in; active nav link updates | Pass |
+| 10 | Click the profile picture; press Esc | Modal opens, then closes | Pass |
+| 11 | Press Tab through the page | Visible focus outline on every control | Pass |
+| 12 | Enable "reduce motion" in the OS | Animations are disabled | Pass |
+| 13 | Check in Chrome, Firefox, and Edge | Same layout and behaviour | Pass |
+
+**Validation:** HTML checked with the W3C Validator; CSS checked with the W3C CSS Validator.
+
+## 7. What I Learned
+
+- Building a full page layout with CSS Grid and `grid-template-areas`
+- Choosing between Grid and Flexbox for the right job
+- Creating a theme system with CSS variables and a `data-theme` attribute
+- Writing smooth animations that respect user motion preferences
+- Naming and organising CSS with BEM
+- Designing mobile-first and scaling up with `min-width` media queries
+- Improving performance with lazy loading and `IntersectionObserver`
+
+## 8. Author
+
 **Manish Pradhan**
 B.Sc. Information Technology, University of Mumbai
 
-## 📄 License
+## 9. License
+
 This project is open for learning purposes.
